@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Exercise 2 - Table Highlight</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 30px; }
+        h1 { color: #222; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+        th { background-color: #222; color: white; padding: 10px; text-align: left; }
+        td { padding: 10px; border: 1px solid #ddd; color: black; }
+        tr:nth-child(even) td { background-color: #f9f9f9; }
+        button { padding: 8px 20px; font-size: 1rem; margin-right: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h1>Exercise 2 — Table Highlight</h1>
+
+    <table id="dataTable">
+        <thead>
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Office</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>John</td>
+                <td>Smith</td>
+                <td>jsmith@sar.com</td>
+                <td>+30 210 1234567</td>
+                <td>PN 514</td>
+            </tr>
+            <tr>
+                <td>Maria</td>
+                <td>Carras</td>
+                <td>mcarras@jsu.edu</td>
+                <td>+30 210 7654321</td>
+                <td>PM 413</td>
+            </tr>
+            <tr>
+                <td>Helen</td>
+                <td>Antypas</td>
+                <td>hantypas@bdg.com</td>
+                <td>+30 2310 654321</td>
+                <td>PK 614</td>
+            </tr>
+            <tr>
+                <td>Afroditi</td>
+                <td>Makri</td>
+                <td>amakri@hughes.edu</td>
+                <td>+30 2310 123456</td>
+                <td>PJ 717</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button id="btnNext">Next</button>
+    <button id="btnClear">Clear</button>
+
+    <script>
+        var currentRow = -1;
+        var rows = $('#dataTable tbody tr');
+
+        $('#btnNext').click(function () {
+            rows.find('td').css('color', 'black');
+            currentRow = (currentRow + 1) % rows.length;
+            $(rows[currentRow]).find('td').css('color', 'red');
+        });
+
+        $('#btnClear').click(function () {
+            rows.find('td').css('color', 'black');
+            currentRow = -1;
+        });
+    </script>
+
+</body>
+</html>
